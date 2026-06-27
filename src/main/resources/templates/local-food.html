@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle + ' | Nha Trang Escape'}">Quán local & món đặc sản Nha Trang</title>
+    <meta name="description" content="Khám phá quán ăn địa phương, bánh căn, bánh xèo tôm mực, bánh ướt Diên Khánh và bánh đập tại Nha Trang.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}">
+    <link rel="stylesheet" th:href="@{/css/animations.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="inner-page local-food-page">
+    <section class="local-food-hero">
+        <div class="container position-relative">
+            <span class="eyebrow"><i class="bi bi-shop"></i> Ăn như người địa phương</span>
+            <h1>Quán local & món bánh Nha Trang</h1>
+            <p>Không chỉ có hải sản: hãy thử bánh căn tôm mực, bánh xèo, bánh ướt Diên Khánh, bánh đập và các món quà mang vị biển.</p>
+            <div class="local-food-hero__meta">
+                <span><i class="bi bi-wallet2"></i> Nhiều lựa chọn dưới 100.000đ</span>
+                <span><i class="bi bi-clock"></i> Hợp ăn xế và buổi tối</span>
+                <span><i class="bi bi-geo-alt"></i> Có nhóm quán gần Tháp Bà</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-space local-dishes-section">
+        <div class="container">
+            <div class="section-heading d-lg-flex justify-content-between align-items-end reveal">
+                <div>
+                    <span class="eyebrow dark">Món nhất định nên thử</span>
+                    <h2>Chọn món trước, tìm quán sau</h2>
+                    <p>Mỗi món có cách ăn gợi ý, mức giá tham khảo và quán đề xuất khi dữ liệu phù hợp.</p>
+                </div>
+                <form method="get" class="dish-category-form">
+                    <input type="hidden" name="filter" th:value="${selectedFilter}">
+                    <select class="form-select" name="category" onchange="this.form.submit()" aria-label="Lọc món đặc sản">
+                        <option value="">Tất cả món</option>
+                        <option th:each="category : ${dishCategories}"
+                                th:value="${category}"
+                                th:text="${category.displayName}"
+                                th:selected="${category == selectedCategory}"></option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="specialty-dish-grid">
+                <article class="specialty-dish-card reveal" th:each="dish : ${specialtyDishes}">
+                    <div class="specialty-dish-card__image">
+                        <img th:src="${dish.imageUrl}" th:alt="${dish.imageAlt}" loading="lazy"
+                             onerror="this.onerror=null;this.src='/images/placeholders/place-default.svg';">
+                        <span th:text="${dish.categoryName}">Món bánh</span>
+                    </div>
+                    <div class="specialty-dish-card__body">
+                        <h3 th:text="${dish.name}">Bánh căn tôm mực</h3>
+                        <p th:text="${dish.shortDescription}"></p>
+                        <div class="dish-tip">
+                            <i class="bi bi-lightbulb"></i>
+                            <span th:text="${dish.howToEnjoy}"></span>
+                        </div>
+                        <div class="dish-card-footer">
+                            <strong th:if="${dish.typicalPrice != null}"
+                                    th:text="${#numbers.formatInteger(dish.typicalPrice, 0, 'POINT') + 'đ' + (dish.priceUnit != null ? dish.priceUnit : '')}"></strong>
+                            <button th:if="${dish.recommendedPlace != null}" type="button"
+                                    class="btn btn-sm btn-outline-ocean js-place-detail"
+                                    th:attr="data-place-id=${dish.recommendedPlace.id}">
+                                Quán gợi ý
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-space local-places-section" id="local-places">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="eyebrow dark">Danh sách quán</span>
+                <h2>Quán nhỏ, món thật, giá dễ thử</h2>
+                <p>Rating được để “Đang cập nhật” khi chưa có nguồn nền tảng đủ tin cậy; giờ mở cửa và giá nên kiểm tra lại trước khi đi.</p>
+            </div>
+
+            <nav class="local-filter-pills" aria-label="Lọc quán địa phương">
+                <a th:href="@{/am-thuc-dia-phuong(filter='all',category=${selectedCategory})}" th:classappend="${selectedFilter == 'all'} ? ' active' : ''">Tất cả</a>
+                <a th:href="@{/am-thuc-dia-phuong(filter='cakes',category=${selectedCategory})}" th:classappend="${selectedFilter == 'cakes'} ? ' active' : ''">Món bánh</a>
+                <a th:href="@{/am-thuc-dia-phuong(filter='snacks',category=${selectedCategory})}" th:classappend="${selectedFilter == 'snacks'} ? ' active' : ''">Ăn xế</a>
+                <a th:href="@{/am-thuc-dia-phuong(filter='under-100',category=${selectedCategory})}" th:classappend="${selectedFilter == 'under-100'} ? ' active' : ''">Dưới 100.000đ</a>
+                <a th:href="@{/am-thuc-dia-phuong(filter='thap-ba',category=${selectedCategory})}" th:classappend="${selectedFilter == 'thap-ba'} ? ' active' : ''">Gần Tháp Bà</a>
+            </nav>
+
+            <div class="alert alert-light mt-4" th:if="${#lists.isEmpty(localPlaces)}">Chưa có quán phù hợp bộ lọc này.</div>
+            <div class="featured-grid mt-4">
+                <th:block th:each="place : ${localPlaces}">
+                    <div th:replace="~{fragments/place-card :: card(${place}, null)}"></div>
+                </th:block>
+            </div>
+
+            <div class="source-note mt-5">
+                <i class="bi bi-info-circle"></i>
+                <p><strong>Lưu ý:</strong> Các quán địa phương có thể đổi giờ bán, nghỉ đột xuất hoặc di chuyển địa điểm. Website giữ rating trống nếu chưa xác minh được nguồn đánh giá độc lập.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/place-modal :: modal}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/image-carousel.js}"></script>
+<script th:src="@{/js/place-modal.js}"></script>
+</body>
+</html>

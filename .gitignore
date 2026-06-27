@@ -1,0 +1,12 @@
+target/
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+application-local.yml
+application-secret.yml
+uploads/
+*.log
+Thumbs.db
+.DS_Store

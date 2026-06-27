@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="site-footer">
+    <div class="container py-5">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+                <div class="footer-brand"><i class="bi bi-water"></i> Nha Trang Escape</div>
+                <p class="mt-3 mb-2">Lịch trình 3 ngày 2 đêm: biển xanh, Hòn Tằm và những bữa hải sản đáng nhớ.</p>
+                <small>Lịch trình có thể thay đổi tùy theo thời tiết và tình hình thực tế.</small>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h2 class="footer-title">Khám phá</h2>
+                <a th:href="@{/#itinerary}">Lịch trình</a>
+                <a th:href="@{/am-thuc}">Ăn uống</a>
+                <a th:href="@{/dia-diem}">Địa điểm</a>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h2 class="footer-title">Quản lý</h2>
+                <a th:href="@{/admin}">Trang quản trị</a>
+                <a th:href="@{/api/trips/1}">Trip API</a>
+                <a th:href="@{/api/places?type=RESTAURANT}">Place API</a>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+            <small>© 2026 Nha Trang Escape.</small>
+            <small>Dữ liệu giá và rating trong bản mẫu cần được kiểm tra lại trước chuyến đi.</small>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

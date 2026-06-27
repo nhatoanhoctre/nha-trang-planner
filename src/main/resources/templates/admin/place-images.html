@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${'Quản lý ảnh - ' + place.name}"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body class="admin-page">
+<header class="admin-header"><div class="container d-flex justify-content-between"><a class="admin-brand" th:href="@{/admin}">← Quản trị</a><a class="btn btn-sm btn-light" th:href="@{/dia-diem/{slug}(slug=${place.slug})}">Xem địa điểm</a></div></header>
+<main class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-4"><div><span class="eyebrow dark">Place images</span><h1 th:text="${place.name}"></h1></div><span th:text="${images.size() + ' ảnh'}"></span></div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <section class="form-shell mb-4">
+        <h2 class="h4">Thêm ảnh thủ công</h2>
+        <form th:object="${imageForm}" th:action="@{/admin/places/{id}/images(id=${place.id})}" method="post" class="row g-3">
+            <div class="col-12"><label class="form-label">URL ảnh *</label><input class="form-control" th:field="*{imageUrl}" placeholder="https://..."><div class="text-danger" th:errors="*{imageUrl}"></div></div>
+            <div class="col-md-6"><label class="form-label">URL thumbnail</label><input class="form-control" th:field="*{thumbnailUrl}"></div>
+            <div class="col-md-6"><label class="form-label">Trang nguồn</label><input class="form-control" th:field="*{sourcePageUrl}"></div>
+            <div class="col-md-6"><label class="form-label">Alt text</label><input class="form-control" th:field="*{altText}"></div>
+            <div class="col-md-6"><label class="form-label">Tác giả</label><input class="form-control" th:field="*{photographerName}"></div>
+            <div class="col-12"><button class="btn btn-coral">Thêm ảnh</button></div>
+        </form>
+    </section>
+    <section class="admin-panel"><div class="admin-panel__head"><h2>Danh sách ảnh</h2><span>Đổi thứ tự hoặc đặt ảnh bìa</span></div>
+        <div class="p-3"><div class="row g-3">
+            <div class="col-md-6 col-xl-4" th:each="image : ${images}">
+                <article class="card h-100 border-0 shadow-sm"><img class="card-img-top" style="height:210px;object-fit:cover" th:src="${image.imageUrl}" th:alt="${image.altText}" onerror="this.src='/images/placeholders/place-default.svg'">
+                    <div class="card-body"><div class="d-flex justify-content-between"><strong th:text="${'Thứ tự ' + image.displayOrder}"></strong><span class="badge text-bg-success" th:if="${image.cover}">Ảnh bìa</span></div><small class="text-muted d-block text-truncate mt-2" th:text="${image.imageUrl}"></small>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <form th:action="@{/admin/places/{pid}/images/{iid}/move(pid=${place.id},iid=${image.id})}" method="post"><input type="hidden" name="direction" value="-1"><button class="btn btn-sm btn-light">↑</button></form>
+                        <form th:action="@{/admin/places/{pid}/images/{iid}/move(pid=${place.id},iid=${image.id})}" method="post"><input type="hidden" name="direction" value="1"><button class="btn btn-sm btn-light">↓</button></form>
+                        <form th:action="@{/admin/places/{pid}/images/{iid}/cover(pid=${place.id},iid=${image.id})}" method="post"><button class="btn btn-sm btn-outline-primary">Đặt bìa</button></form>
+                        <form th:action="@{/admin/places/{pid}/images/{iid}/delete(pid=${place.id},iid=${image.id})}" method="post" onsubmit="return confirm('Xóa ảnh này?')"><button class="btn btn-sm btn-outline-danger">Xóa</button></form>
+                    </div></div>
+                </article>
+            </div>
+        </div></div>
+    </section>
+</main>
+</body>
+</html>

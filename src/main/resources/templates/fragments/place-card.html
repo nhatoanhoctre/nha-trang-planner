@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="card(place, option)" class="place-card reveal">
+    <div class="place-card__media">
+        <img th:src="${place.coverImageUrl}" th:alt="${'Hình ảnh ' + place.name}" loading="lazy"
+             onerror="this.onerror=null;this.src='/images/placeholders/place-default.svg';">
+        <span class="place-card__type" th:text="${place.placeType.displayName}">RESTAURANT</span>
+        <span class="place-card__rating" th:if="${place.preferredRating != null}">
+            <i class="bi bi-star-fill"></i> <span th:text="${place.preferredRating}">4.5</span>
+        </span>
+        <span class="place-card__rating muted" th:unless="${place.preferredRating != null}">Đang cập nhật</span>
+    </div>
+    <div class="place-card__body">
+        <div class="d-flex justify-content-between gap-3 align-items-start">
+            <h3 th:text="${place.name}">Tên địa điểm</h3>
+            <span class="recommended-badge" th:if="${option != null and option.recommended}">Đề xuất</span>
+        </div>
+        <p class="place-address"><i class="bi bi-geo-alt"></i> <span th:text="${place.address}"></span></p>
+        <p class="place-description" th:text="${place.shortDescription}"></p>
+        <div class="tag-row" th:if="${place.tags != null}">
+            <span class="soft-tag" th:each="tag, stat : ${place.tags}" th:if="${stat.index < 3}" th:text="${tag}"></span>
+        </div>
+        <div class="option-note" th:if="${option != null}">
+            <p><strong>Lý do chọn:</strong> <span th:text="${option.selectionReason}"></span></p>
+            <p><strong>Món nên gọi:</strong> <span th:text="${option.recommendedDishes}"></span></p>
+        </div>
+        <div class="place-meta">
+            <span th:if="${option != null and option.estimatedPricePerPerson != null}">
+                <i class="bi bi-wallet2"></i>
+                <span th:text="${#numbers.formatInteger(option.estimatedPricePerPerson, 0, 'POINT') + 'đ/người'}"></span>
+            </span>
+            <span th:if="${option != null and option.distanceFromPreviousPlace != null}">
+                <i class="bi bi-signpost-2"></i> <span th:text="${option.distanceFromPreviousPlace}"></span>
+            </span>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="button" class="btn btn-ocean flex-grow-1 js-place-detail" th:attr="data-place-id=${place.id}">
+                Xem chi tiết
+            </button>
+            <a class="btn btn-outline-ocean" th:href="${place.mapUrl}" target="_blank" rel="noopener" aria-label="Mở Google Maps">
+                <i class="bi bi-map"></i>
+            </a>
+        </div>
+    </div>
+</article>
+</body>
+</html>

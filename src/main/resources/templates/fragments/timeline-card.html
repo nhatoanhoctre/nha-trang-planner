@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="timeline(block)" class="timeline-item reveal" th:attr="data-block-type=${block.blockType}">
+    <div class="timeline-time">
+        <span th:text="${#temporals.format(block.startTime, 'HH:mm')}">08:00</span>
+        <small th:text="${#temporals.format(block.endTime, 'HH:mm')}">09:00</small>
+    </div>
+    <div class="timeline-dot"><i class="bi bi-circle-fill"></i></div>
+    <div class="timeline-content">
+        <div class="timeline-head">
+            <span class="activity-badge" th:text="${block.blockType}">ACTIVITY</span>
+            <span class="cost" th:if="${block.estimatedCost != null}"
+                  th:text="${#numbers.formatInteger(block.estimatedCost, 0, 'POINT') + 'đ'}"></span>
+        </div>
+        <h3 th:text="${block.title}">Hoạt động</h3>
+        <p th:text="${block.description}"></p>
+        <div class="travel-info" th:if="${block.travelDistance != null or block.travelDuration != null}">
+            <span th:if="${block.travelDistance != null}"><i class="bi bi-signpost-2"></i> <span th:text="${block.travelDistance}"></span></span>
+            <span th:if="${block.travelDuration != null}"><i class="bi bi-clock"></i> <span th:text="${block.travelDuration}"></span></span>
+        </div>
+        <div class="primary-place" th:if="${block.primaryPlace != null}">
+            <img th:src="${block.primaryPlace.coverImageUrl}" th:alt="${block.primaryPlace.name}" loading="lazy"
+                 onerror="this.onerror=null;this.src='/images/placeholders/place-default.svg';">
+            <div>
+                <strong th:text="${block.primaryPlace.name}"></strong>
+                <small th:text="${block.primaryPlace.address}"></small>
+            </div>
+            <button class="btn btn-sm btn-outline-ocean js-place-detail" type="button"
+                    th:attr="data-place-id=${block.primaryPlace.id}">Chi tiết</button>
+        </div>
+        <p class="timeline-note" th:if="${block.notes != null}"><i class="bi bi-info-circle"></i> <span th:text="${block.notes}"></span></p>
+        <div class="meal-options" th:if="${block.placeOptions != null and !block.placeOptions.isEmpty()}">
+            <div class="section-mini-title">Lựa chọn cho bữa ăn</div>
+            <div class="restaurant-grid">
+                <th:block th:each="option : ${block.placeOptions}">
+                    <div th:replace="~{fragments/place-card :: card(${option.place}, ${option})}"></div>
+                </th:block>
+            </div>
+        </div>
+    </div>
+</article>
+</body>
+</html>

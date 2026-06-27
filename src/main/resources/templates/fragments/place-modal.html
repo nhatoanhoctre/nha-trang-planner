@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal" class="modal fade place-modal" id="placeDetailModal" tabindex="-1" aria-labelledby="placeModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Đóng"><i class="bi bi-x-lg"></i></button>
+            <div id="placeModalSkeleton" class="modal-skeleton">
+                <div class="skeleton skeleton-image"></div>
+                <div class="p-4 p-lg-5">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-line"></div>
+                    <div class="skeleton skeleton-line short"></div>
+                </div>
+            </div>
+            <div id="placeModalContent" class="d-none">
+                <div class="swiper place-swiper" aria-label="Bộ ảnh địa điểm">
+                    <div class="swiper-wrapper" id="placeModalSlides"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <div class="modal-place-body">
+                    <div class="modal-place-heading">
+                        <div>
+                            <span class="activity-badge" id="placeModalType"></span>
+                            <h2 class="modal-title" id="placeModalTitle"></h2>
+                            <p id="placeModalAddress" class="place-address"></p>
+                        </div>
+                        <div id="placeModalRating" class="rating-box"></div>
+                    </div>
+                    <div id="placeModalTags" class="tag-row mb-3"></div>
+                    <p id="placeModalDescription" class="lead-copy"></p>
+                    <div class="detail-grid">
+                        <div><span>Giờ mở cửa</span><strong id="placeModalHours">Đang cập nhật</strong></div>
+                        <div><span>Mức giá</span><strong id="placeModalPrice">Đang cập nhật</strong></div>
+                        <div><span>Điện thoại</span><strong id="placeModalPhone">Đang cập nhật</strong></div>
+                        <div><span>Lượt đánh giá</span><strong id="placeModalReviewCount">Đang cập nhật</strong></div>
+                    </div>
+                    <div class="highlight-panel">
+                        <h3>Điểm nổi bật</h3>
+                        <p id="placeModalHighlights"></p>
+                    </div>
+                    <div id="placeModalError" class="alert alert-danger d-none" role="alert"></div>
+                    <div class="modal-actions">
+                        <a id="placeModalMap" class="btn btn-coral" target="_blank" rel="noopener"><i class="bi bi-geo-alt"></i> Mở Google Maps</a>
+                        <a id="placeModalSeo" class="btn btn-outline-ocean">Trang chi tiết</a>
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

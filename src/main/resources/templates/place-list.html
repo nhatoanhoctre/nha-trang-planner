@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}"></title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}"><link rel="stylesheet" th:href="@{/css/responsive.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="inner-page">
+    <section class="simple-banner"><div class="container"><span class="eyebrow">Explore Nha Trang</span><h1 th:text="${pageTitle}"></h1><p>Lọc theo loại địa điểm, mức giá, rating và tag; mở chi tiết hoặc chỉ đường ngay trên bản đồ.</p></div></section>
+    <section class="section-space"><div class="container">
+        <form class="filter-bar flex-wrap" method="get">
+            <select class="form-select" name="type" aria-label="Loại địa điểm"><option value="">Tất cả loại</option><option th:each="type:${types}" th:value="${type}" th:text="${type.displayName}" th:selected="${type == selectedType}"></option></select>
+            <select class="form-select" name="maxPrice" aria-label="Mức giá tối đa"><option value="">Mọi mức giá</option><option value="250000" th:selected="${maxPrice != null and maxPrice == 250000}">Đến 250.000đ</option><option value="400000" th:selected="${maxPrice != null and maxPrice == 400000}">Đến 400.000đ</option><option value="600000" th:selected="${maxPrice != null and maxPrice == 600000}">Đến 600.000đ</option></select>
+            <select class="form-select" name="minRating" aria-label="Rating tối thiểu"><option value="">Mọi rating</option><option value="4.0" th:selected="${minRating != null and minRating == 4.0}">Từ 4.0</option><option value="4.5" th:selected="${minRating != null and minRating == 4.5}">Từ 4.5</option></select>
+            <select class="form-select" name="tag" aria-label="Đặc điểm"><option value="">Mọi đặc điểm</option><option value="Hải sản" th:selected="${tag == 'Hải sản'}">Hải sản</option><option value="View biển" th:selected="${tag == 'View biển'}">View biển</option><option value="Gần khách sạn" th:selected="${tag == 'Gần khách sạn'}">Gần khách sạn</option><option value="Giá hợp lý" th:selected="${tag == 'Giá hợp lý'}">Giá hợp lý</option></select>
+            <select class="form-select" name="sort" aria-label="Sắp xếp"><option value="name" th:selected="${sort == 'name'}">Tên A–Z</option><option value="price-asc" th:selected="${sort == 'price-asc'}">Giá tăng dần</option><option value="rating-desc" th:selected="${sort == 'rating-desc'}">Rating cao trước</option></select>
+            <button class="btn btn-ocean">Áp dụng</button><a class="btn btn-light" th:href="@{/dia-diem}">Xóa lọc</a>
+        </form>
+        <div class="alert alert-light mt-4" th:if="${placePage.totalElements == 0}">Không có địa điểm phù hợp bộ lọc.</div>
+        <div class="featured-grid mt-4"><th:block th:each="place : ${placePage.content}"><div th:replace="~{fragments/place-card :: card(${place}, null)}"></div></th:block></div>
+        <nav class="pagination-wrap" th:if="${placePage.totalPages > 1}" aria-label="Phân trang">
+            <a th:if="${placePage.hasPrevious()}" th:href="@{/dia-diem(page=${placePage.number - 1},type=${selectedType},maxPrice=${maxPrice},minRating=${minRating},tag=${tag},sort=${sort})}">Trước</a>
+            <span th:text="${placePage.number + 1 + ' / ' + placePage.totalPages}"></span>
+            <a th:if="${placePage.hasNext()}" th:href="@{/dia-diem(page=${placePage.number + 1},type=${selectedType},maxPrice=${maxPrice},minRating=${minRating},tag=${tag},sort=${sort})}">Sau</a>
+        </nav>
+    </div></section>
+</main>
+<div th:replace="~{fragments/place-modal :: modal}"></div><div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script><script th:src="@{/js/main.js}"></script><script th:src="@{/js/image-carousel.js}"></script><script th:src="@{/js/place-modal.js}"></script>
+</body></html>

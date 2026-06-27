@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header" id="siteHeader">
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}" aria-label="Nha Trang Escape - Trang chủ">
+                <span class="brand-mark"><i class="bi bi-water"></i></span>
+                <span>Nha Trang <strong>Escape</strong></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/#overview}">Tổng quan</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/#itinerary}">Lịch trình</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/dia-diem}">Địa điểm</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/am-thuc}">Ăn uống</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/am-thuc-dia-phuong}">Món local</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/khach-san}">Khách sạn</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-coral rounded-pill px-4" th:href="@{/#itinerary}">Xem lịch trình</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+</body>
+</html>
