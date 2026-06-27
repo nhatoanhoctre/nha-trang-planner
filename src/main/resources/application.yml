@@ -1,14 +1,29 @@
+server:
+  port: ${PORT:8081}
+  address: 0.0.0.0
+  error:
+    include-message: never
+    include-stacktrace: never
+    whitelabel:
+      enabled: false
+
 spring:
   application:
     name: nha-trang-planner
+
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/nha_trang_planner?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Ho_Chi_Minh}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:123456}
+    url: jdbc:mysql://${MYSQLHOST:localhost}:${MYSQLPORT:3306}/${MYSQLDATABASE:nha_trang_planner}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Ho_Chi_Minh&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQLUSER:root}
+    password: ${MYSQLPASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
-      connection-timeout: 10000
+      connection-timeout: 30000
+      validation-timeout: 5000
+      initialization-fail-timeout: 60000
+
   jpa:
     hibernate:
       ddl-auto: validate
@@ -19,32 +34,31 @@ spring:
         jdbc:
           time_zone: Asia/Ho_Chi_Minh
         default_batch_fetch_size: 50
+
   sql:
     init:
       mode: always
       continue-on-error: true
       encoding: UTF-8
+
   thymeleaf:
     cache: false
+
   web:
     resources:
       cache:
         period: 3600
+
   mvc:
     hiddenmethod:
       filter:
         enabled: true
-server:
-  port: ${SERVER_PORT:8081}
-  error:
-    include-message: never
-    include-stacktrace: never
-    whitelabel:
-      enabled: false
+
 external-api:
   pexels:
     api-key: ${PEXELS_API_KEY:}
     base-url: https://api.pexels.com/v1
+
 logging:
   level:
     org.hibernate.SQL: INFO
